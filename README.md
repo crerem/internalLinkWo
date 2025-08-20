@@ -24,5 +24,52 @@ This toolkit transforms SEO content analysis from keyword-based matching to sema
 ## Installation
 
 1. Clone the repository:
-```bashgit clone https://github.com/yourusername/semantic-seo-toolkit.git
+```bash
+git clone https://github.com/yourusername/semantic-seo-toolkit.git
 cd semantic-seo-toolkit
+```
+
+2. Install dependencies:
+```bash
+pip install openai pandas pinecone-client tabulate ipython numpy
+```
+
+3. Set up your API keys:
+```python
+# In your scripts, replace with your actual keys:
+openai_client = OpenAI(api_key='your-openai-api-key')
+pinecone = Pinecone(api_key='your-pinecone-api-key')
+```
+
+## Quick Start
+
+### 1. Prepare Your Data
+
+Export your articles to CSV with these columns:
+- `Title`: Article title
+- `Content`: Full article content (HTML or plain text)
+- `Categories`: Content categories
+- `Post Type`: Article type (post, page, etc.)
+- `Date`: Publication date
+- `Permalink`: Article URL/slug
+- `Meta Description`: SEO meta description
+- `SEO Title`: SEO title tag
+
+Save as `sample.csv` in the project directory.
+
+### 2. Create Pinecone Index
+
+Create a new index in Pinecone console:
+- **Name**: `seopine` (or update in scripts)
+- **Dimensions**: 768
+- **Metric**: Cosine
+- **Cloud**: AWS (recommended)
+- **Region**: us-east-1
+
+### 3. Choose Your Approach
+
+**Option A: Chunked Content (Recommended)**
+```bash
+python pinecode.py
+```
+Splits articles into semantic sections for precise matching.
